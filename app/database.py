@@ -38,4 +38,16 @@ def init_db():
                 created     TEXT DEFAULT (datetime('now')),
                 updated     TEXT DEFAULT (datetime('now'))
             );
+            CREATE TABLE IF NOT EXISTS task_comments (
+                id       INTEGER PRIMARY KEY AUTOINCREMENT,
+                task_id  INTEGER NOT NULL REFERENCES tasks(id) ON DELETE CASCADE,
+                user_id  INTEGER NOT NULL REFERENCES users(id),
+                body     TEXT NOT NULL,
+                created  TEXT DEFAULT (datetime('now'))
+            );
+            CREATE TABLE IF NOT EXISTS task_tags (
+                task_id  INTEGER NOT NULL REFERENCES tasks(id) ON DELETE CASCADE,
+                tag      TEXT NOT NULL,
+                PRIMARY KEY (task_id, tag)
+            );
         """)
